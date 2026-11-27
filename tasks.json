@@ -1,8 +1,8 @@
 [
     {
         "id": 1,
-        "description": "Homework",
-        "status": 1,
+        "description": "Coding",
+        "status": "to-do",
         "createdat": "",
         "updatedat": ""
     }
