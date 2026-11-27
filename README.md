@@ -1,6 +1,6 @@
-# Task Tracker CLI
+# Task CLI
 
-A simple command-line task tracker built with Python. It allows users to manage their tasks directly from the terminal.
+A lightweight command-line task manager built with Python. Manage your tasks directly from your terminal without needing a graphical interface.
 
 ## Features
 
@@ -8,61 +8,89 @@ A simple command-line task tracker built with Python. It allows users to manage 
 - List all tasks
 - Update existing tasks
 - Delete tasks
-- Track task completion
+- Mark tasks as complete
 - Store tasks locally using JSON
 
 ## Requirements
 
-- Python 3.x
+- Python 3.10 or later
+- pip
 
 ## Installation
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/USERNAME/task-tracker-cli.git
+git clone https://github.com/USERNAME/task-cli.git
 ```
 
 Navigate into the project directory:
 
 ```bash
-cd task-tracker-cli
+cd task-cli
+```
+
+Install the project:
+
+```bash
+pip install -e .
 ```
 
 ## Usage
 
+Once installed, you can use `task-cli` directly from your terminal.
+
 Add a task:
 
 ```bash
-python3 main.py add "Finish homework"
+task-cli add "Finish homework"
 ```
 
 List all tasks:
 
 ```bash
-python3 main.py list
+task-cli list
 ```
 
 Update a task:
 
 ```bash
-python3 main.py update 1 "Complete Python project"
+task-cli update 1 "Complete Python project"
 ```
 
 Delete a task:
 
 ```bash
-python3 main.py delete 1
+task-cli delete 1
 ```
 
 Mark a task as complete:
 
 ```bash
-python3 main.py mark-done 1
+task-cli mark-done 1
 ```
 
 ## Technologies
 
-- Python
-- argparse
-- JSON
+- **Python** – Main programming language
+- **argparse** – Command-line argument parsing
+- **JSON** – Local task storage
+- **setuptools** – Package building and installation
+
+## Project Structure
+
+```text
+task-cli/
+├── main.py
+├── tasks.json
+├── pyproject.toml
+└── README.md
+```
+
+## Author
+
+Justin Otto
+
+## License
+
+This project is licensed under the MIT License.
