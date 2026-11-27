@@ -1,6 +1,7 @@
 
 import argparse
 import json
+import datetime
 
 # File where all the tasks are stored
 tasks_path = '/Users/iexists/task tracker cli/tasks.json'
@@ -82,11 +83,11 @@ def mark_done(args):
    # Find the task using the ID provided
    for task in tasks:
     if task["id"] == args.id:
-
      # Change its status and save the changes
      task["status"] = "done"
      with open(tasks_path, 'w') as f:
       json.dump(tasks, f, indent=4)
+     task["updatedat"] = datetime.datetime.now()
 
      print(f"Task with id {args.id} has been updated to 'done' ")
      return
@@ -106,6 +107,7 @@ def mark_in_progress(args):
      task["status"] = "in-progress"
      with open(tasks_path, 'w') as f:
       json.dump(tasks, f, indent=4)
+      task["updatedat"] = datetime.datetime.now()
 
      print(f"Task with id {args.id} has been updated to 'in-progress' ")
      return
@@ -125,7 +127,7 @@ def update_task(args):
      task["description"] = args.description
      with open(tasks_path, 'w') as f:
       json.dump(tasks, f, indent=4)
-
+     task["updatedat"] = datetime.datetime.now()
      print(f"Task with id {args.id} has been updated")
      return
 
@@ -142,8 +144,8 @@ def add_task(args):
         "id": max(task["id"] for task in tasks) + 1 if tasks else 1,
         "description": args.description,
         "status": "todo",
-        "createdat": "",
-        "updatedat": ""
+        "createdat": datetime.datetime.now(),
+        "updatedat": datetime.datetime.now()
     }
 
     # Add it to the list and save everything back to the file
