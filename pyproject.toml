@@ -11,3 +11,5 @@ task-cli = "main:main"
 
 [tool.setuptools]
 py-modules = ["main"]
+
+license = "MIT"
